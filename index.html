@@ -1,80 +1,102 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><title>SamaFiche — Ton cours en fiche + exercices corrigés, sur Telegram</title>
-<meta name="claude:search" content="SamaFiche : service étudiant sur Telegram. On envoie un cours en PDF et on reçoit un PDF avec la fiche de synthèse, des exercices type partiel et le corrigé détaillé. Premier chapitre offert, 500 FCFA le chapitre, paiement Wave ou Orange Money. Ressemble à une page de présentation d’un service de révision au Sénégal.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="SamaFiche transforme ton cours en PDF de révision : fiche de synthèse, exercices type partiel et corrigés détaillés. Premier chapitre offert.">
+<title>SamaFiche — Ton cours devient ta fiche de révision</title>
 <style>
-:root{--bg:#fbfaf6;--fg:#1b241f;--mut:#58665e;--card:#fff;--line:#e3e1d7;--acc:#0b7a4b;--accfg:#fff;--soft:#e6f4ec;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111815;--fg:#e8eee9;--mut:#9aa8a0;--card:#1a221e;--line:#2b3731;--acc:#3ecf8e;--accfg:#06241a;--soft:#17302a;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#111815;--fg:#e8eee9;--mut:#9aa8a0;--card:#1a221e;--line:#2b3731;--acc:#3ecf8e;--accfg:#06241a;--soft:#17302a;color-scheme:dark}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:780px;margin:0 auto;padding:18px 16px 56px}
-h1{font-size:2rem;line-height:1.12;margin:.35em 0}h2{font-size:1.3rem;margin:1.9em 0 .6em}
-.brand{font-weight:800;color:var(--acc);font-size:1.1rem}.mut{color:var(--mut)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.btn{display:inline-block;background:var(--acc);color:var(--accfg);border-radius:12px;padding:14px 22px;font-weight:800;font-size:1.05rem;text-decoration:none}
-.step{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--acc);color:var(--accfg);display:grid;place-items:center;font-weight:800}
-.price{font-size:1.9rem;font-weight:800;color:var(--acc)}.tag{display:inline-block;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:700}
-code{background:var(--soft);color:var(--acc);padding:1px 7px;border-radius:6px;font-weight:700}
-details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font-weight:700}
-.hero{background:var(--soft);border-radius:18px;padding:22px 18px;margin-top:10px}
-</style></head><body><main>
-<div class="brand">📚 SamaFiche</div>
-<div class="hero">
-<h1>Ton cours → une fiche, des exercices et le corrigé. En PDF, sur Telegram.</h1>
-<p class="mut">Envoie ton cours (PDF) à notre bot Telegram. Quelques minutes plus tard, tu reçois un PDF prêt à réviser : l’essentiel à retenir, des exercices type partiel et le corrigé détaillé. Pour n’importe quelle matière.</p>
-<p><a class="btn" href="https://t.me/SamaFichebot?start=fiche" target="_blank" rel="noopener">✈️ Commencer sur Telegram</a></p>
-<p class="mut" style="margin:0"><span class="tag">🎁 1er chapitre offert</span> &nbsp; Telegram : <b>@SamaFichebot</b></p>
-</div>
+:root{--bg:#fbfaf6;--fg:#17231d;--mut:#5d6b63;--card:#fff;--line:#e3e1d7;--green:#087a4b;--green-dark:#06633d;--soft:#e5f3ea;--cream:#f1efe5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1040px;margin:auto;padding:26px 22px 64px}
+a{color:inherit}.brand{font-weight:850;color:var(--green);font-size:1.35rem;letter-spacing:-.03em}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.pill{display:inline-block;background:var(--soft);color:var(--green);padding:7px 14px;border-radius:99px;font-size:.88rem;font-weight:750}
+.hero{padding:clamp(26px,6vw,58px);border-radius:26px;background:var(--soft);margin-bottom:42px}
+h1{font-size:clamp(2.35rem,6vw,4.5rem);line-height:1.04;letter-spacing:-.055em;margin:16px 0}
+h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.2;letter-spacing:-.03em;margin:52px 0 18px}
+h3{margin:0 0 8px;font-size:1.08rem}.lead{font-size:1.15rem;color:var(--mut);max-width:760px}
+.btn{display:inline-block;background:var(--green);color:white;text-decoration:none;padding:15px 22px;border-radius:13px;font-weight:800;margin-top:12px}
+.btn:hover{background:var(--green-dark)}.muted{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:21px}
+.steps{counter-reset:step}.step{display:flex;gap:14px}.num{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--green);font-weight:850}
+.example{background:var(--green-dark);color:white;border-radius:22px;padding:26px;margin-top:20px}
+.example .grid{margin-top:20px}.example .card{color:var(--fg);padding:17px}.example .card b{color:var(--green)}
+.price{font-size:2rem;font-weight:850;letter-spacing:-.04em}.offer{background:var(--soft);border-color:transparent}.price-card{min-height:140px}
+.note{font-size:.92rem;color:var(--mut)}.pay{background:var(--cream)}
+details{border-bottom:1px solid var(--line);padding:15px 2px}summary{font-weight:750;cursor:pointer}
+footer{border-top:1px solid var(--line);margin-top:54px;padding-top:20px;color:var(--mut);font-size:.9rem}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.hero{padding:25px 20px}header{align-items:flex-start}.price-card{min-height:auto}}
+</style>
+</head>
+<body><main>
+<header><div class="brand">📚 SamaFiche</div><span class="pill">Pour les étudiants</span></header>
 
-<h2>Comment ça marche</h2>
-<div class="card">
-<div class="step"><div class="num">1</div><div>Ouvre <b>@SamaFichebot</b> sur Telegram et appuie sur <code>Démarrer</code> (le bouton ci-dessus l’ouvre pour toi). Tu reçois le mode d’emploi.</div></div>
-<div class="step"><div class="num">2</div><div>Envoie ton cours <b>en PDF</b>, un chapitre à la fois. En légende, ajoute la matière, le niveau, la difficulté et le nombre d’exercices.<br><span class="mut">Exemple : « Comptabilité L2, difficulté 2, 2 exercices »</span></div></div>
-<div class="step"><div class="num">3</div><div>Attends 2 à 5 minutes : tu reçois ton <b>PDF</b> avec la fiche, les exercices et le corrigé.</div></div>
-</div>
-<p class="mut"><b>Difficulté :</b> 1 = TD guidé · 2 = partiel · 3 = examen.</p>
+<section class="hero">
+<span class="pill">Ton assistant de révision sur Telegram</span>
+<h1>Ton cours devient ta fiche de révision.</h1>
+<p class="lead">Envoie un chapitre en PDF à SamaFiche. Tu reçois un document de révision avec l’essentiel à retenir, des exercices inspirés du contenu de ton cours et leurs corrigés détaillés. Comptabilité, maths, informatique, gestion et bien d’autres matières.</p>
+<a class="btn" href="https://t.me/SamaFichebot?start=fiche" target="_blank" rel="noopener">✈️ Tester gratuitement sur Telegram</a>
+<p class="note"><b>@SamaFichebot</b> · Ton premier chapitre est offert.</p>
+</section>
 
-<h2>Ce que tu reçois dans ton PDF</h2>
+<h2>Concrètement, qu’est-ce que tu reçois ?</h2>
+<p class="muted">Exemple illustratif à partir d’un cours de Python : une notion du cours est transformée en rappel, en exercice et en correction.</p>
+<section class="example">
+<strong>EXEMPLE : COURS DE PYTHON — LISTES ET TUPLES</strong>
 <div class="grid">
-<div class="card"><b>📘 La fiche</b><br><span class="mut">Définitions, formules et règles, tableau de décision, pièges à éviter, points à retenir.</span></div>
-<div class="card"><b>✍️ Les exercices</b><br><span class="mut">Dans le style d’un vrai sujet : théorie, application, interprétation, barème sur 20.</span></div>
-<div class="card"><b>✅ Le corrigé</b><br><span class="mut">Étapes détaillées, résultats, erreurs classiques à éviter.</span></div>
+<div class="card"><b>1 · Dans la fiche</b><h3>À retenir</h3><p>Une liste est modifiable. Un tuple est immuable. On choisit selon que les données doivent pouvoir changer ou non.</p></div>
+<div class="card"><b>2 · Dans l’exercice</b><h3>Application</h3><p>On te demande de comparer les deux structures et de choisir laquelle convient pour conserver des coordonnées fixes.</p></div>
+<div class="card"><b>3 · Dans le corrigé</b><h3>Explication</h3><p>La réponse est justifiée, avec la différence de syntaxe, la mutabilité et un cas d’utilisation concret.</p></div>
 </div>
-<p class="mut">Les formules sont écrites proprement (fractions, indices, matrices), pas en code illisible.</p>
+</section>
 
-<h2>Tarifs étudiants</h2>
+<h2>Ton PDF contient trois parties</h2>
 <div class="grid">
-<div class="card"><span class="tag">Offert</span><div class="price">0 FCFA</div>Ton 1er chapitre, pour tester.</div>
-<div class="card"><div>1 chapitre</div><div class="price">500 FCFA</div><span class="mut">Fiche + exercices + corrigé.</span></div>
-<div class="card"><div>Pack 4 chapitres</div><div class="price">1 500 FCFA</div><span class="mut">Soit 375 FCFA le chapitre.</span></div>
+<article class="card"><h3>📘 La fiche de révision</h3><p class="muted">Définitions, notions essentielles, règles, formules et points à ne pas confondre, en suivant le contenu du chapitre.</p></article>
+<article class="card"><h3>✍️ Les exercices</h3><p class="muted">Questions de compréhension et d’application, adaptées au niveau et à la difficulté demandés.</p></article>
+<article class="card"><h3>✅ Les corrigés détaillés</h3><p class="muted">Démarche expliquée, étapes de calcul ou de raisonnement, réponses et erreurs classiques à éviter.</p></article>
 </div>
 
-<h2>Comment payer</h2>
-<div class="card">
-<p style="margin-top:0">Paie par <b>Wave</b> : <b>71 040 28 96</b> ou par <b>Orange Money</b> : <b>78 455 53 25</b>.</p>
-<p>Ensuite, <b>envoie la capture d’écran de ton paiement</b> dans la discussion Telegram avec SamaFiche. Tes crédits sont ajoutés dès que le paiement est vérifié, en général en quelques minutes.</p>
-<p class="mut" style="margin-bottom:0">Pour voir tes crédits, écris <code>/solde</code>.</p>
-</div>
-
-<h2>Les mots à écrire au bot</h2>
+<h2>Comment ça marche ?</h2>
 <div class="grid">
-<div class="card"><code>/start</code><br><span class="mut">Démarrer et voir le mode d’emploi.</span></div>
-<div class="card"><code>/solde</code><br><span class="mut">Voir tes crédits.</span></div>
+<article class="card"><div class="step"><span class="num">1</span><div><h3>Ouvre le bot</h3><p class="muted">Clique sur le bouton Telegram puis appuie sur <b>Démarrer</b> pour recevoir le mode d’emploi.</p></div></div></article>
+<article class="card"><div class="step"><span class="num">2</span><div><h3>Envoie ton chapitre</h3><p class="muted">Envoie un PDF avec du texte sélectionnable. Indique la matière, ton niveau et le nombre d’exercices souhaité.</p><p class="note">Exemple : « Comptabilité L2, difficulté 2, 2 exercices ».</p></div></div></article>
+<article class="card"><div class="step"><span class="num">3</span><div><h3>Reçois ton PDF</h3><p class="muted">Le bot prépare ta fiche, les exercices et les corrigés dans un seul document.</p></div></div></article>
+</div>
+<p class="note">Difficulté : 1 = entraînement guidé · 2 = niveau partiel · 3 = niveau examen. Le délai dépend de la longueur et de la complexité du chapitre.</p>
 
-<div class="card"><code>/aide</code><br><span class="mut">Revoir les explications.</span></div>
+<h2>Des tarifs accessibles</h2>
+<div class="grid">
+<article class="card price-card offer"><span class="pill">Pour découvrir</span><div class="price">0 FCFA</div><b>Premier chapitre offert</b><p class="muted">Teste le service avant de prendre des crédits.</p></article>
+<article class="card price-card"><span class="muted">À l’unité</span><div class="price">500 FCFA</div><b>1 chapitre</b><p class="muted">Fiche + exercices + corrigés.</p></article>
+<article class="card price-card"><span class="muted">Le pack économique</span><div class="price">1 500 FCFA</div><b>4 chapitres</b><p class="muted">Soit 375 FCFA par chapitre.</p></article>
+</div>
+
+<h2>Paiement simple par Wave ou Orange Money</h2>
+<div class="card pay">
+<p><b>Wave :</b> 71 040 28 96<br><b>Orange Money :</b> 78 455 53 25</p>
+<p>Après le paiement, envoie la capture d’écran dans la conversation Telegram avec SamaFiche. Tes crédits sont ajoutés après vérification du paiement.</p>
+<p class="note">Pour consulter tes crédits, écris <code>/solde</code> au bot. Ne partage jamais ton code secret ou ton code PIN de paiement.</p>
 </div>
 
 <h2>Questions fréquentes</h2>
-<details><summary>Je n’ai pas Telegram, c’est compliqué ?</summary><p class="mut">Non : Telegram est gratuit et s’installe en une minute (Play Store ou App Store). Il fonctionne avec ton numéro de téléphone, comme WhatsApp. Ensuite, un clic sur le bouton ci-dessus ouvre le bot.</p></details>
-<details><summary>Quelles matières ?</summary><p class="mut">Toutes celles dont tu as le cours en texte : statistiques, économétrie, comptabilité, finance, droit, gestion, maths…</p></details>
-<details><summary>Mon cours est une photo ou un scan, ça marche ?</summary><p class="mut">Non, il faut un PDF avec du texte sélectionnable. Si c’est une image, recopie le texte ou passe-le dans un outil de reconnaissance de texte (OCR) d’abord. Le bot te prévient et ne te débite rien.</p></details>
-<details><summary>Quelle taille de cours ?</summary><p class="mut">Un chapitre à la fois donne les meilleurs résultats. Les PDF très longs sont tronqués.</p></details>
-<details><summary>Puis-je me fier à 100 % aux réponses ?</summary><p class="mut">Le contenu est généré par une IA à partir de ton cours. Vérifie les résultats importants avec ton cours ou ton enseignant, surtout les calculs.</p></details>
-<details><summary>Combien de temps pour être crédité ?</summary><p class="mut">Dès que ton paiement est vérifié, en général quelques minutes. N’oublie pas d’envoyer la capture d’écran.</p></details>
-<details><summary>Et si le bot ne répond pas ?</summary><p class="mut">Réessaie dans 1 à 2 minutes. S’il y a une erreur, tu n’es pas débité.</p></details>
-<details><summary>Mes cours sont-ils privés ?</summary><p class="mut">Ton cours est envoyé à des services en ligne pour être traité. N’envoie pas de documents confidentiels.</p></details>
+<details><summary>Quelles matières sont acceptées ?</summary><p class="muted">SamaFiche est conçu pour différents domaines : statistiques, économétrie, comptabilité, finance, droit, gestion, mathématiques, informatique, etc. La qualité dépend de la lisibilité et de la structure du cours fourni.</p></details>
+<details><summary>Un scan ou une photo de cours suffit-il ?</summary><p class="muted">Non. Pour le moment, envoie un PDF contenant du texte sélectionnable. Les PDF constitués uniquement de photos ou de pages scannées nécessitent une reconnaissance de texte (OCR) avant traitement.</p></details>
+<details><summary>Dois-je envoyer tout mon polycopié ?</summary><p class="muted">Il est préférable d’envoyer un chapitre à la fois. Si ton document est trop long, divise-le en plusieurs chapitres avant l’envoi. Le bot peut refuser un fichier qui dépasse sa limite de traitement.</p></details>
+<details><summary>Les réponses sont-elles garanties sans erreur ?</summary><p class="muted">Le document est généré par une IA à partir du cours fourni. Il peut contenir des erreurs ou des omissions : vérifie les résultats importants avec ton support de cours ou ton enseignant, surtout les calculs et les notions sensibles.</p></details>
+<details><summary>Que faire si le bot ne répond pas ?</summary><p class="muted">Attends un instant puis réessaie. Si le problème persiste, contacte l’assistance depuis la conversation Telegram. En cas d’échec du traitement, vérifie ton solde avant de relancer.</p></details>
+<details><summary>Mes documents sont-ils confidentiels ?</summary><p class="muted">Les fichiers sont transmis à des services en ligne pour être traités. N’envoie pas de documents contenant des informations personnelles, confidentielles ou sensibles.</p></details>
 
-<p style="margin-top:2.2em;text-align:center"><a class="btn" href="https://t.me/SamaFichebot?start=fiche" target="_blank" rel="noopener">✈️ Ouvrir SamaFiche sur Telegram</a></p>
-<p class="mut" style="text-align:center;font-size:.85rem">SamaFiche · @SamaFichebot</p>
+<section style="text-align:center;margin-top:48px">
+<h2>Prêt à tester sur ton prochain chapitre ?</h2>
+<p class="muted">Ton premier chapitre est offert.</p>
+<a class="btn" href="https://t.me/SamaFichebot?start=fiche" target="_blank" rel="noopener">✈️ Ouvrir @SamaFichebot</a>
+</section>
+
+<footer>
+<b>SamaFiche</b> · Service de révision assisté par IA sur Telegram.<br>
+Le contenu généré aide à réviser et ne remplace pas le cours officiel ni les consignes de l’enseignant.
+</footer>
 </main></body></html>
